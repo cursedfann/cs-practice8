@@ -93,3 +93,64 @@ print("Правый нижний угол 2x2:")
 print(part)
 print("Форма:", part.shape)
 
+
+# Задание 5. Изменение массива с помощью срезов
+
+print("\nЗадание 5")
+
+vector = np.array([10, 20, 30, 40, 50])
+vector[1:4] = 0
+
+print("Изменённый vector:", vector)
+
+small_matrix = np.arange(1, 10).reshape(3, 3)
+small_matrix[0, :] = -1
+small_matrix[1:, 1:] = 9
+
+print("Изменённая small_matrix:")
+print(small_matrix)
+
+changed_hours = hours.copy()
+changed_hours[2:4] = 99
+changed_hours[::2] = -1
+
+print("Изменённый hours:", changed_hours)
+print("Исходный hours:", hours)
+
+# copy() нужен, чтобы изменения не затрагивали исходный массив.
+# Без copy() changed_hours и hours ссылались бы на один массив.
+
+changed_matrix = matrix.copy()
+
+changed_matrix[1, :] = 0
+changed_matrix[:, -1] = -1
+changed_matrix[1:4, 1:4] = 100
+
+print("Изменённая матрица:")
+print(changed_matrix)
+print("Исходная матрица:")
+print(matrix)
+
+# copy() создаёт независимую копию матрицы,
+# поэтому исходная matrix остаётся неизменной.
+
+
+# Задание 6. Изменение формы массива
+
+print("\nЗадание 6")
+
+numbers = np.arange(12)
+
+table = numbers.reshape(3, 4)
+transposed = table.T
+
+print("numbers:", numbers)
+print("Форма numbers:", numbers.shape)
+
+print("table:")
+print(table)
+print("Форма table:", table.shape)
+
+print("transposed:")
+print(transposed)
+print("Форма transposed:", transposed.shape)
